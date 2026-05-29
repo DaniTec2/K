@@ -1,0 +1,253 @@
+:root {
+  --pk1: #fff0f5;
+  --pk2: #ffb6c1;
+  --pk3: #ff69b4;
+  --pk4: #ff1493;
+  --pk5: #ff4081;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  font-family: 'Quicksand', sans-serif;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* CLASE DE TU NUEVA FUENTE */
+.bebas-neue-regular {
+  font-family: "Bebas Neue", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* ══ FONDOS DINÁMICOS ══ */
+#bg {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 1;
+  transition: background 1.5s ease-in-out;
+}
+#bg.rosado {
+  background: #0a040d;
+}
+#bg-blur {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 2s ease-in-out, background 2s;
+}
+#bg-blur.show {
+  opacity: 1;
+  background: radial-gradient(circle at 50% 50%, rgba(255,105,180,0.1) 0%, transparent 70%);
+}
+
+/* PÉTALOS CAUTIVADORES */
+#petals-container {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.petal {
+  position: absolute;
+  top: -20px;
+  user-select: none;
+  animation: fall linear infinite;
+  opacity: 0.75;
+}
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.75; }
+  90% { opacity: 0.75; }
+  100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+}
+
+/* ══ ESCENA 1: HIPERESPACIO ══ */
+#hyperspace {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#hyper-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#hyper-btn {
+  position: relative;
+  z-index: 12;
+  padding: 14px 36px;
+  background: transparent;
+  color: #fff;
+  border: 2px solid var(--pk2);
+  border-radius: 30px;
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+#hyper-btn.show {
+  opacity: 1;
+  transform: scale(1);
+  text-shadow: 0 0 10px var(--pk3);
+  box-shadow: 0 0 15px rgba(255,182,193,0.3);
+}
+#hyper-btn:hover {
+  background: var(--pk5);
+  border-color: var(--pk5);
+  box-shadow: 0 0 25px var(--pk3);
+  transform: scale(1.05);
+}
+
+/* ══ ESCENA 2: MÁQUINA DE ESCRIBIR CENTRAL ══ */
+#screen-starwars {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+#screen-starwars.active {
+  opacity: 1;
+}
+#sw-wrap {
+  width: min(650px, 85vw);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#sw-text {
+  font-size: clamp(2rem, 6.5vw, 3.5rem); 
+  color: #ffffff;
+  letter-spacing: 4px;
+  text-align: center;
+  line-height: 1.4;
+  text-shadow: 0 0 10px rgba(255, 64, 129, 0.8), 0 0 20px rgba(255, 64, 129, 0.5), 0 0 30px rgba(255, 64, 129, 0.3);
+  animation: glowPulse 2s infinite alternate;
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+  word-wrap: break-word;
+}
+@keyframes glowPulse {
+  from { text-shadow: 0 0 10px rgba(255,64,129,0.7), 0 0 20px rgba(255,64,129,0.4); }
+  to { text-shadow: 0 0 15px rgba(255,64,129,0.9), 0 0 30px rgba(255,64,129,0.7), 0 0 40px rgba(255,64,129,0.4); }
+}
+
+/* ══ ESCENA 3: DIBUJO TULIPÁN ══ */
+#screen-draw {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+#screen-draw.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+#svg-wrapper {
+  position: relative;
+  width: min(100vw, 420px);
+  height: min(100vh, 420px);
+}
+#drawing-svg {
+  width: 100%;
+  height: 100%;
+}
+#cursor-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-radius: 50%;
+  z-index: 25;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 12px 3px #fff, 0 0 20px 5px var(--pk3);
+  pointer-events: none;
+}
+.draw-path {
+  fill: none;
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+  transition: stroke-dashoffset var(--dur) linear var(--delay);
+}
+.draw-path.drawn {
+  stroke-dashoffset: 0;
+}
+.fill-shape {
+  opacity: 0;
+  transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.fill-shape.filled {
+  opacity: 1;
+}
+
+/* ══ ESCENA 4: CANVAS CORAZÓN FINAL ══ */
+#screen-heart {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+#screen-heart.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+#heart-canvas {
+  background: transparent;
+  display: block;
+  margin-bottom: 20px;
+}
+#heart-msg {
+  font-size: 2.8rem;
+  color: #ffffff;
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px var(--pk4), 0 0 20px rgba(255,20,147,0.5);
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 1.5s ease 0.3s, transform 1.5s ease 0.3s;
+}
+#heart-msg.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+#heart-lv {
+  font-size: 1.2rem;
+  color: var(--pk2);
+  letter-spacing: 5px;
+  margin-top: 8px;
+  opacity: 0;
+  transition: opacity 2s ease 1s;
+}
+#heart-lv.show {
+  opacity: 0.8;
+}

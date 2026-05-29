@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="bg"></div>
+<div id="bg-blur"></div>
+<div id="petals-container"></div>
+
+<div id="hyperspace">
+  <canvas id="hyper-canvas"></canvas>
+  <button id="hyper-btn" onclick="launchJourney()">✦ EMPEZAR ✦</button>
+</div>
+
+<div id="screen-starwars">
+  <div id="sw-wrap">
+    <div id="sw-text" class="bebas-neue-regular"></div>
+  </div>
+</div>
+
+<div id="screen-draw">
+  <div id="svg-wrapper">
+    <div id="cursor-dot"></div>
+    <svg id="drawing-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+      <rect class="fill-shape" id="f-tallo" x="196" y="180" width="8" height="160" rx="4" fill="#2e7d32"/>
+      <path class="fill-shape" id="f-hoja" d="M200 290 Q120 270 130 210 Q165 240 200 275Z" fill="#4caf50"/>
+      
+      <path class="fill-shape" id="f-pet-atras1" d="M185 150 C160 80 210 80 190 150" fill="#ad1457"/>
+      <path class="fill-shape" id="f-pet-atras2" d="M215 150 C240 80 190 80 210 150" fill="#ad1457"/>
+      <path class="fill-shape" id="f-pet-izq" d="M195 170 C135 105 175 75 200 130 C182 155 182 155 195 170" fill="#d81b60"/>
+      <path class="fill-shape" id="f-pet-der" d="M205 170 C265 110 225 75 200 130 C218 155 218 155 205 170" fill="#d81b60"/>
+      <path class="fill-shape" id="f-pet-subcentro" d="M180 165 C165 95 235 95 220 165 C200 182 200 182 180 165" fill="#e91e63"/>
+      <path class="fill-shape" id="f-pet-centro" d="M185 160 C180 100 220 100 215 160 C200 175 200 175 185 160" fill="#ff4081"/>
+
+      <line class="draw-path" id="d-tallo" x1="200" y1="340" x2="200" y2="180" stroke="#1b5e20" stroke-width="3" stroke-linecap="round" style="--len:160;--dur:0.8s;--delay:0s"/>
+      <path class="draw-path" id="d-hoja" d="M200 290 Q120 270 130 210 Q165 240 200 275Z" stroke="#388e3c" stroke-width="2.5" stroke-linejoin="round" style="--len:180;--dur:0.7s;--delay:0.8s"/>
+      
+      <path class="draw-path" id="d-pet-1" d="M185 150 C160 80 210 80 190 150" stroke="#880e4f" stroke-width="2.3" style="--len:110;--dur:0.5s;--delay:1.5s"/>
+      <path class="draw-path" id="d-pet-2" d="M215 150 C240 80 190 80 210 150" stroke="#880e4f" stroke-width="2.3" style="--len:110;--dur:0.5s;--delay:2.0s"/>
+      <path class="draw-path" id="d-pet-3" d="M195 170 C135 105 175 75 200 130" stroke="#ad1457" stroke-width="2.3" style="--len:150;--dur:0.6s;--delay:2.5s"/>
+      <path class="draw-path" id="d-pet-4" d="M205 170 C265 110 225 75 200 130" stroke="#ad1457" stroke-width="2.3" style="--len:150;--dur:0.6s;--delay:3.1s"/>
+      <path class="draw-path" id="d-pet-5" d="M180 165 C165 95 235 95 220 165 C200 182 200 182 180 165" stroke="#c2185b" stroke-width="2.5" style="--len:220;--dur:0.8s;--delay:3.7s"/>
+      <path class="draw-path" id="d-pet-6" d="M185 160 C180 100 220 100 215 160 C200 175 200 175 185 160" stroke="#e91e63" stroke-width="3" style="--len:200;--dur:0.8s;--delay:4.5s"/>
+    </svg>
+  </div>
+</div>
+
+<div id="screen-heart">
+  <canvas id="heart-canvas"></canvas>
+  <div id="heart-msg" class="bebas-neue-regular">TQM AMIGA!</div>
+  <div id="heart-lv" class="bebas-neue-regular">— ATT: —</div>
+  <div id="heart-lv" class="bebas-neue-regular">— L —</div>
+  <div id="heart-lv" class="bebas-neue-regular">—  —</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
